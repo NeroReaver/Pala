@@ -1,0 +1,6 @@
+name = "1pala"
+compatibility_date = "2025-10-02"
+
+# For Cloudflare Pages deployment
+[env.production]
+name = "1pala"

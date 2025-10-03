@@ -1,0 +1,10 @@
+.testing {
+  min-height: 100vh;
+  background: var(--color-background);
+  padding: 2rem 0;
+
+  @media (max-width: 768px) {
+    padding: 1rem 0;
+  }
+}
+

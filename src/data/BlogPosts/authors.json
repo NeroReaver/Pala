@@ -1,0 +1,98 @@
+[
+  {
+    "id": "dr-rashid-khalidi",
+    "name": "Dr. Rashid Khalidi",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian-American historian and professor specializing in Middle Eastern history and Palestinian studies."
+  },
+  {
+    "id": "widad-kawar",
+    "name": "Widad Kawar",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian cultural preservationist and expert on traditional Palestinian dress and embroidery."
+  },
+  {
+    "id": "dr-hanan-ashrawi",
+    "name": "Dr. Hanan Ashrawi",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian politician, activist, and scholar who played a key role during the First Intifada and peace negotiations."
+  },
+  {
+    "id": "reem-kassis",
+    "name": "Reem Kassis",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian-American chef and cookbook author specializing in Middle Eastern and Palestinian cuisine."
+  },
+  {
+    "id": "vivien-sansour",
+    "name": "Vivien Sansour",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian seed keeper and founder of the Palestine Heirloom Seed Library, working to preserve Palestinian agricultural heritage."
+  },
+  {
+    "id": "dr-salma-khadra-jayyusi",
+    "name": "Dr. Salma Khadra Jayyusi",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian literary critic and translator, founder of the Project of Translation from Arabic Literature."
+  },
+  {
+    "id": "dr-susan-akram",
+    "name": "Dr. Susan Akram",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "International human rights lawyer and expert on refugee law, specializing in Palestinian refugee rights."
+  },
+  {
+    "id": "laith-abu-zeyad",
+    "name": "Laith Abu Zeyad",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian youth advocate and social entrepreneur working on education and empowerment programs for young Palestinians."
+  },
+  {
+    "id": "dr-rania-al-masri",
+    "name": "Dr. Rania Al-Masri",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian sociologist and women's rights advocate with expertise in gender studies and social development."
+  },
+  {
+    "id": "khalil-al-sabbagh",
+    "name": "Khalil Al-Sabbagh",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian art critic and cultural researcher focusing on contemporary Palestinian artistic expression."
+  },
+  {
+    "id": "dr-omar-al-khatib",
+    "name": "Dr. Omar Al-Khatib",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian economist and development consultant specializing in economic policy and regional development."
+  },
+  {
+    "id": "layla-al-haj",
+    "name": "Layla Al-Haj",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian diaspora researcher and community organizer working with Palestinian communities worldwide."
+  },
+  {
+    "id": "dr-nour-al-barghouti",
+    "name": "Dr. Nour Al-Barghouti",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian environmental scientist and climate researcher focusing on regional environmental challenges."
+  },
+  {
+    "id": "dr-ahmad-al-masri",
+    "name": "Dr. Ahmad Al-Masri",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian education researcher and university professor specializing in educational policy and development."
+  },
+  {
+    "id": "dr-samira-al-khatib",
+    "name": "Dr. Samira Al-Khatib",
+    "avatar": "/assets/img/watermelon_logo.png",
+    "bio": "Palestinian political scientist and peace researcher focusing on conflict resolution and future prospects."
+  },
+  {
+    "id": "test-author",
+    "name": "Test Author",
+    "avatar": "/assets/img/blogImage/defaultblog.jpg",
+    "bio": "Test author for development and structure editing of the blog system."
+  }
+]

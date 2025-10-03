@@ -1,0 +1,63 @@
+// Popular Tags Component Styles
+.tagsContainer {
+  margin-bottom: 2rem;
+  
+  .tagsTitle {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    color: var(--color-foreground);
+  }
+  
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  
+  .tag {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    background: var(--color-secondary);
+    color: var(--color-secondary-foreground);
+    border: none;
+    border-radius: 1.5rem;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      background: var(--color-accent);
+      transform: translateY(-1px);
+    }
+    
+    &.tagActive {
+      background: var(--color-primary);
+      color: var(--color-primary-foreground);
+    }
+    
+    .tagIcon {
+      width: 0.875rem;
+      height: 0.875rem;
+    }
+  }
+}
+
+// Dark mode adjustments
+.dark {
+  .tag {
+    background: var(--color-secondary);
+    color: var(--color-secondary-foreground);
+    
+    &:hover {
+      background: var(--color-accent);
+    }
+    
+    &.tagActive {
+      background: var(--color-primary);
+      color: var(--color-primary-foreground);
+    }
+  }
+}

@@ -1,0 +1,293 @@
+import React, { useState, useEffect, useMemo } from 'react';
+import { Link } from 'react-router-dom';
+import { Search, Filter, Calendar, User, Clock, Tag } from 'lucide-react';
+import { useDarkMode } from '../../../contexts/DarkModeContext';
+import { BlogPost, BlogCategory, BlogFilters } from '../../../types/blog';
+import { blogPosts, blogCategories, searchBlogPosts, getBlogPostsByCategory, getBlogPostsByTag } from '../../../data/blogDataLoader';
+import Pagination from '../../../components/Pagination';
+import styles from './blogGrid.module.scss';
+
+const BlogGrid = (): React.ReactElement => {
+  const { isDarkMode } = useDarkMode();
+  const [posts, setPosts] = useState<BlogPost[]>(blogPosts);
+  const [filters, setFilters] = useState<BlogFilters>({});
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState<string>('');
+  const [selectedTag, setSelectedTag] = useState<string>('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [sortBy, setSortBy] = useState<'newest' | 'oldest' | 'popular'>('newest');
+  const postsPerPage = 12;
+
+  // Get all unique tags from posts
+  const allTags = useMemo(() => {
+    const tagSet = new Set<string>();
+    blogPosts.forEach(post => {
+      post.tags.forEach(tag => tagSet.add(tag));
+    });
+    return Array.from(tagSet).sort();
+  }, []);
+
+  // Filter and sort posts
+  const filteredPosts = useMemo(() => {
+    let filtered = [...blogPosts];
+
+    // Apply search filter
+    if (searchQuery.trim()) {
+      filtered = searchBlogPosts(searchQuery);
+    }
+
+    // Apply category filter
+    if (selectedCategory) {
+      filtered = filtered.filter(post => post.category === selectedCategory);
+    }
+
+    // Apply tag filter
+    if (selectedTag) {
+      filtered = filtered.filter(post => post.tags.includes(selectedTag));
+    }
+
+    // Sort posts
+    filtered.sort((a, b) => {
+      switch (sortBy) {
+        case 'newest':
+          return new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime();
+        case 'oldest':
+          return new Date(a.publishedAt).getTime() - new Date(b.publishedAt).getTime();
+        case 'popular':
+          // For demo purposes, we'll use readTime as a proxy for popularity
+          return b.readTime - a.readTime;
+        default:
+          return 0;
+      }
+    });
+
+    return filtered;
+  }, [searchQuery, selectedCategory, selectedTag, sortBy]);
+
+  // Pagination
+  const totalPages = Math.ceil(filteredPosts.length / postsPerPage);
+  const paginatedPosts = filteredPosts.slice(
+    (currentPage - 1) * postsPerPage,
+    currentPage * postsPerPage
+  );
+  
+
+
+  // Reset to first page when filters change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [searchQuery, selectedCategory, selectedTag, sortBy]);
+
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(e.target.value);
+  };
+
+  const handleCategoryChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setSelectedCategory(e.target.value);
+  };
+
+  const handleTagClick = (tag: string) => {
+    setSelectedTag(selectedTag === tag ? '' : tag);
+  };
+
+  const handleSortChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
+    setSortBy(e.target.value as 'newest' | 'oldest' | 'popular');
+  };
+
+  const clearFilters = () => {
+    setSearchQuery('');
+    setSelectedCategory('');
+    setSelectedTag('');
+    setSortBy('newest');
+  };
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  const handleFirstPage = () => {
+    setCurrentPage(1);
+  };
+
+  const handleLastPage = () => {
+    setCurrentPage(totalPages);
+  };
+
+  const handlePreviousPage = () => {
+    setCurrentPage(prev => Math.max(prev - 1, 1));
+  };
+
+  const handleNextPage = () => {
+    setCurrentPage(prev => Math.min(prev + 1, totalPages));
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  };
+
+  return (
+    <div className={`${styles.blogGrid} ${isDarkMode ? styles.dark : ''}`}>
+      <div className={styles.container}>
+        {/* Header */}
+        <div className={styles.header}>
+          <h1 className={styles.title}>Palestinian Voices</h1>
+          <p className={styles.subtitle}>
+            Stories, history, and insights from Palestine and its people
+          </p>
+        </div>
+
+        {/* Filters */}
+        <div className={styles.filters}>
+          <div className={styles.searchContainer}>
+            <Search className={styles.searchIcon} />
+            <input
+              type="text"
+              placeholder="Search articles..."
+              value={searchQuery}
+              onChange={handleSearch}
+              className={styles.searchInput}
+            />
+          </div>
+
+          <div className={styles.filterControls}>
+            <div className={styles.filterGroup}>
+              <Filter className={styles.filterIcon} />
+              <select
+                value={selectedCategory}
+                onChange={handleCategoryChange}
+                className={styles.filterSelect}
+              >
+                <option value="">All Categories</option>
+                {blogCategories.map(category => (
+                  <option key={category.id} value={category.slug}>
+                    {category.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div className={styles.filterGroup}>
+              <select
+                value={sortBy}
+                onChange={handleSortChange}
+                className={styles.filterSelect}
+              >
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="popular">Most Popular</option>
+              </select>
+            </div>
+
+            {(searchQuery || selectedCategory || selectedTag) && (
+              <button onClick={clearFilters} className={styles.clearButton}>
+                Clear Filters
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Tags */}
+        <div className={styles.tagsContainer}>
+          <h3 className={styles.tagsTitle}>Popular Tags</h3>
+          <div className={styles.tags}>
+            {allTags.map(tag => (
+              <button
+                key={tag}
+                onClick={() => handleTagClick(tag)}
+                className={`${styles.tag} ${selectedTag === tag ? styles.tagActive : ''}`}
+              >
+                <Tag className={styles.tagIcon} />
+                {tag}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Results Count */}
+        <div className={styles.resultsInfo}>
+          <p>
+            Showing {paginatedPosts.length} of {filteredPosts.length} articles
+          </p>
+        </div>
+
+        {/* Blog Posts Grid */}
+        {paginatedPosts.length > 0 ? (
+          <div className={styles.postsGrid}>
+            {paginatedPosts.map(post => (
+              <article key={post.id} className={styles.postCard}>
+                {post.featuredImage && (
+                  <div className={styles.postImage}>
+                    <img
+                      src={post.featuredImage}
+                      alt={post.title}
+                      loading="lazy"
+                    />
+                    <div className={styles.categoryBadge}>
+                      {blogCategories.find(cat => cat.slug === post.category)?.name}
+                    </div>
+                  </div>
+                )}
+                
+                <div className={styles.postContent}>
+                  <div className={styles.postMeta}>
+                    <div className={styles.metaItem}>
+                      <Calendar className={styles.metaIcon} />
+                      <span>{formatDate(post.publishedAt)}</span>
+                    </div>
+                    <div className={styles.metaItem}>
+                      <Clock className={styles.metaIcon} />
+                      <span>{post.readTime} min</span>
+                    </div>
+                    <div className={styles.metaItem}>
+                      <User className={styles.metaIcon} />
+                      <span>{post.author.name}</span>
+                    </div>
+                  </div>
+
+                  <h2 className={styles.postTitle}>
+                    <Link to={`/blog/${post.slug}`}>
+                      {post.title}
+                    </Link>
+                  </h2>
+
+                  <p className={styles.postExcerpt}>
+                    {post.excerpt}
+                  </p>
+
+                  <div className={styles.postTags}>
+                    {post.tags.slice(0, 3).map(tag => (
+                      <span key={tag} className={styles.postTag}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className={styles.postActions}>
+                    <Link to={`/blog/${post.slug}`} className={styles.readMore}>
+                      Read More →
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <div className={styles.noResults}>
+            <h3>No articles found</h3>
+            <p>Try adjusting your search or filters</p>
+            <button onClick={clearFilters} className={styles.clearButton}>
+              Clear All Filters
+            </button>
+          </div>
+        )}
+
+      </div>
+    </div>
+  );
+};
+
+export default BlogGrid;
